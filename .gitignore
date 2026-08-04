@@ -1,0 +1,49 @@
+# ============================================================
+# ReVault Root .gitignore
+# ============================================================
+
+# ----- Secrets & Keys (NEVER commit these) -----
+revault-backend/.env
+revault-backend/keys/*.pem
+revault-backend/keys/rsa_private.pem
+revault-backend/keys/rsa_public.pem
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+revault-backend/venv/
+revault-backend/__pycache__/
+revault-backend/app/__pycache__/
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ----- Logs & uploads (runtime data, not source) -----
+revault-backend/logs/
+revault-backend/uploads/
+
+# ----- Node / Frontend -----
+revault-frontend/node_modules/
+revault-frontend/dist/
+revault-frontend/.env
+revault-frontend/.env.local
+revault-frontend/.env.*.local
+
+# ----- OS -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- IDE -----
+.vscode/
+.idea/
+*.swp
+*.swo

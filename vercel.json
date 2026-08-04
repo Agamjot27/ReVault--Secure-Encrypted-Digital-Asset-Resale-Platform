@@ -1,0 +1,11 @@
+{
+  "installCommand": "cd revault-frontend && npm ci",
+  "buildCommand": "cd revault-frontend && npm run build",
+  "outputDirectory": "revault-frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

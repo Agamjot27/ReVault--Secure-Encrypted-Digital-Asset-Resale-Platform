@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReVault Admin Dashboard - Demo</title>
+    <link rel="stylesheet" href="/admin/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🔐 ReVault Admin Dashboard</h1>
+                <p class="subtitle">Secure Digital Asset Marketplace - Demo Admin Panel</p>
+                <div class="access-info">
+                    <p><strong>Access URL:</strong> http://localhost:8000/admin-demo</p>
+                    <p><strong>Demo Credentials:</strong> admin@revault-demo.local / admin123</p>
+                </div>
+            </div>
+            <div class="auth-section" id="authSection">
+                <button id="loginBtn" class="btn btn-primary">Demo Admin Login</button>
+                <button id="logoutBtn" class="btn btn-secondary" style="display: none;">Logout</button>
+            </div>
+        </header>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Admin Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Email:</label>
+                        <input type="email" id="username" value="admin@revault-demo.local" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" value="admin123" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboardContent" style="display: none;">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Assets</h3>
+                    <div class="stat-number" id="totalAssets">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Approval</h3>
+                    <div class="stat-number" id="pendingAssets">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Listings</h3>
+                    <div class="stat-number" id="activeAssets">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <div class="stat-number" id="totalUsers">0</div>
+                </div>
+            </div>
+
+            <!-- Encryption Status -->
+            <div class="encryption-status">
+                <h2>🔒 Encryption Status</h2>
+                <div class="encryption-grid">
+                    <div class="encryption-item">
+                        <span class="label">Asset Encryption:</span>
+                        <span class="value">AES-256-GCM ✅</span>
+                    </div>
+                    <div class="encryption-item">
+                        <span class="label">Key Exchange:</span>
+                        <span class="value">RSA-2048 ✅</span>
+                    </div>
+                    <div class="encryption-item">
+                        <span class="label">Hashing:</span>
+                        <span class="value">SHA-256 ✅</span>
+                    </div>
+                    <div class="encryption-item">
+                        <span class="label">Digital Signatures:</span>
+                        <span class="value">RSA-PSS ✅</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assets Table -->
+            <div class="assets-section">
+                <div class="section-header">
+                    <h2>📋 Encrypted Asset Listings</h2>
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div class="table-container">
+                    <table id="assetsTable">
+                        <thead>
+                            <tr>
+                                <th>Asset ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Data Hash</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assetsTableBody">
+                            <!-- Assets will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Asset Details Modal -->
+            <div id="assetModal" class="modal">
+                <div class="modal-content modal-large">
+                    <span class="close">&times;</span>
+                    <h2>🔍 Asset Details & Encrypted Data</h2>
+                    <div id="assetDetails">
+                        <!-- Asset details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decryption Modal -->
+            <div id="decryptModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>🔓 Decrypted Asset Credentials</h2>
+                    <div id="decryptedData">
+                        <!-- Decrypted data will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="spinner" style="display: none;">
+            <div class="spinner-circle"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/admin/admin.js"></script>
+</body>
+</html>

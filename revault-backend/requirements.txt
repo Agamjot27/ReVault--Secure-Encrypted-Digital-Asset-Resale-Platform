@@ -1,0 +1,30 @@
+# FastAPI and Server
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+
+# Database
+motor  # MongoDB async driver
+pymongo
+beanie  # MongoDB ODM
+
+# Security and Encryption
+cryptography
+PyNaCl
+passlib[bcrypt]
+python-jose[cryptography]
+
+# Blockchain
+web3
+eth-account
+
+# Utilities
+qrcode[pil]
+Pillow
+pydantic
+pydantic-settings
+
+# HTTP and API
+httpx
+aiofiles

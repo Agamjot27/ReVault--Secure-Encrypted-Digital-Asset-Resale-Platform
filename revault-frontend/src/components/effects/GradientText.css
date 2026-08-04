@@ -1,0 +1,78 @@
+.animated-gradient-text {
+  position: relative;
+  display: inline-flex;
+  max-width: fit-content;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.25rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.5s ease-out;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.animated-gradient-text.with-border {
+  padding: 0.35rem 0.75rem;
+}
+
+.animated-gradient-text.pause-on-hover:hover .gradient-overlay,
+.animated-gradient-text.pause-on-hover:hover .text-content {
+  animation-play-state: paused;
+}
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--gradient-angle), var(--gradient-colors));
+  background-size: var(--gradient-size);
+  background-repeat: repeat;
+  animation: gradient-text-flow var(--gradient-duration) linear infinite var(--gradient-direction);
+}
+
+.gradient-overlay::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+  background-color: #120f17;
+  z-index: -1;
+}
+
+.text-content {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  color: transparent;
+  background-image: linear-gradient(var(--gradient-angle), var(--gradient-colors));
+  background-size: var(--gradient-size);
+  background-repeat: repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: gradient-text-flow var(--gradient-duration) linear infinite var(--gradient-direction);
+}
+
+@keyframes gradient-text-flow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-overlay,
+  .text-content {
+    animation: none;
+  }
+}
